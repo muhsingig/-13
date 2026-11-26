@@ -1,0 +1,13 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>frame</title>
+<style>body{margin:0;background:#222;overflow:hidden}iframe{border:0;transform-origin:0 0;background:#fff}</style>
+<iframe id="f"></iframe>
+<script>
+  // dev only: /dev/frame.html?w=1440&h=900&s=0.5  (phone: ?w=390&h=844&s=0.66)
+  const p = new URLSearchParams(location.search);
+  const w = +p.get('w') || 1440, h = +p.get('h') || 900, s = +p.get('s') || 0.5;
+  const f = document.getElementById('f');
+  Object.assign(f.style, { width: w + 'px', height: h + 'px', transform: `scale(${s})` });
+  f.src = '/' + (p.get('hash') || '');
+</script>
